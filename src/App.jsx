@@ -9,9 +9,14 @@ import AcademicNotes from './components/AcademicNotes';
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem('mohab_theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return savedTheme === 'dark' || (!savedTheme && prefersDark);
+    try {
+      const savedTheme = localStorage.getItem('mohab_theme');
+      if (savedTheme === 'dark') return true;
+      if (savedTheme === 'light') return false;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
+    }
   });
 
   const [completedExams, setCompletedExams] = useState(() => {
@@ -30,17 +35,26 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      localStorage.setItem('mohab_theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('mohab_theme', 'light');
+    root.dir = 'rtl';
+    root.lang = 'ar';
+    root.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('mohab_theme', isDark ? 'dark' : 'light');
+    } catch {
+      // تجاهل أخطاء التخزين إن وجدت
     }
   }, [isDark]);
 
+  const handleToggleTheme = () => {
+    setIsDark((prev) => !prev);
+  };
+
   useEffect(() => {
-    localStorage.setItem('mohab_exams_completed_2026', JSON.stringify(completedExams));
+    try {
+      localStorage.setItem('mohab_exams_completed_2026', JSON.stringify(completedExams));
+    } catch {
+      // تجاهل أخطاء التخزين إن وجدت
+    }
   }, [completedExams]);
 
   const handleToggleExam = (id) => {
@@ -51,7 +65,11 @@ export default function App() {
 
   const handleResetProgress = () => {
     setCompletedExams([]);
-    localStorage.removeItem('mohab_exams_completed_2026');
+    try {
+      localStorage.removeItem('mohab_exams_completed_2026');
+    } catch {
+      // تجاهل أخطاء التخزين إن وجدت
+    }
   };
 
   const handleClearFilters = () => {
@@ -80,8 +98,11 @@ export default function App() {
   }, [searchQuery, levelFilter, periodFilter, gapFilter]);
 
   return (
-    <div className="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
-      <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+    <div
+      dir="rtl"
+      className="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col"
+    >
+      <Header isDark={isDark} onToggleTheme={handleToggleTheme} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow w-full space-y-6">
         <ProgressBar

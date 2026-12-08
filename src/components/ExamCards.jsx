@@ -3,7 +3,10 @@ import { GapBadge, LevelBadge, PeriodBadge } from './Badges';
 
 export default function ExamCards({ exams, completedExams, onToggleExam }) {
   return (
-    <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 no-print">
+    <section
+      dir="rtl"
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 no-print text-right"
+    >
       {exams.map((exam) => {
         const isDone = completedExams.includes(exam.id);
         const borderTopColor =
@@ -18,7 +21,8 @@ export default function ExamCards({ exams, completedExams, onToggleExam }) {
         return (
           <div
             key={exam.id}
-            className={`bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 border-t-4 ${borderTopColor} flex flex-col justify-between transition hover:shadow-md ${
+            dir="rtl"
+            className={`bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 border-t-4 ${borderTopColor} flex flex-col justify-between text-right transition hover:shadow-md ${
               isDone ? 'opacity-65' : ''
             }`}
           >

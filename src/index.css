@@ -1,6 +1,13 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@tailwind utilities;
+@theme {
+  --font-cairo: 'Cairo', sans-serif;
+  --color-alexNavy: #0f294a;
+  --color-alexBlue: #1e4276;
+  --color-alexGold: #c59b27;
+  --color-alexGoldLight: #e6c25b;
+}
 
 body {
   font-family: 'Cairo', sans-serif;

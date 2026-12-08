@@ -15,7 +15,7 @@ export function GapBadge({ badgeType, gapText, gapDetails }) {
   };
 
   return (
-    <div className="inline-flex flex-col items-start">
+    <div dir="rtl" className="inline-flex flex-col items-start text-right">
       <span className={`badge-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold border ${styles[badgeType]}`}>
         <span>{icons[badgeType]}</span>
         <span>{gapText}</span>
