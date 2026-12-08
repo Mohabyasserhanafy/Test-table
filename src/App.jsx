@@ -104,7 +104,7 @@ export default function App() {
     >
       <Header isDark={isDark} onToggleTheme={handleToggleTheme} />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow w-full space-y-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grow w-full space-y-6">
         <ProgressBar
           completedCount={completedExams.length}
           totalCount={examsData.length}
